@@ -1,128 +1,72 @@
 // Carousel
-var slideIndex = 1;
-showSlides(slideIndex);
+const slides = [...document.querySelectorAll('.slides')];
+const slideIndicators = [...document.querySelectorAll('.tab-link')];
 
-// Next & prev control
-function plusSlides(index) {
-  showSlides((slideIndex += index));
+let slideIndex = 1;
+
+function normalizeIndex(index, total) {
+  return ((((index - 1) % total) + total) % total) + 1;
 }
 
-// Thumbnail image controls
+function setVisiblePanel(panels, activeIndex) {
+  panels.forEach((panel, index) => {
+    panel.style.display = index + 1 === activeIndex ? 'block' : 'none';
+  });
+}
+
 function currentSlide(index) {
-  showSlides((slideIndex = index));
+  if (!slides.length) return;
+
+  slideIndex = normalizeIndex(index, slides.length);
+
+  setVisiblePanel(slides, slideIndex);
+
+  slideIndicators.forEach((indicator, index) => {
+    indicator.classList.toggle('current', index + 1 === slideIndex);
+  });
 }
 
-function showSlides(index) {
-  var slides = document.getElementsByClassName('slides');
-  var tab = document.getElementsByClassName('tab-link');
-  var i;
-
-  // Reset all slides to hide them
-  for (i = 0; i < slides.length; i++) {
-    slides[i].style.display = 'none';
-  }
-
-  // Reset all tab to remove 'current' class
-  for (i = 0; i < tab.length; i++) {
-    tab[i].classList.remove('current');
-  }
-
-  // Adjust index for circular carousel
-  if (index > slides.length) {
-    slideIndex = 1;
-  }
-  if (index < 1) {
-    slideIndex = slides.length;
-  }
-
-  // Display the current slide
-  slides[slideIndex - 1].style.display = 'block';
-
-  // Add 'current' class to the corresponding tab
-  tab[slideIndex - 1].classList.add('current');
+function plusSlides(offset) {
+  currentSlide(slideIndex + offset);
 }
 
-// Tabs
-var tabIndex = 1;
-showTabs(tabIndex);
+// Expertise tabs
+const expertiseGroups = [
+  {
+    panels: [...document.querySelectorAll('.tabs')],
+    labels: [...document.querySelectorAll('.tabs-link')],
+  },
+  {
+    panels: [...document.querySelectorAll('.tabs2')],
+    labels: [...document.querySelectorAll('.tabs-link2')],
+  },
+];
 
-// Thumbnail image controls
 function currentTab(index) {
-  showTabs((tabIndex = index));
+  expertiseGroups.forEach(({ panels, labels }) => {
+    if (!panels.length) return;
+
+    const activeIndex = normalizeIndex(index, panels.length);
+
+    setVisiblePanel(panels, activeIndex);
+
+    labels.forEach((label, index) => {
+      const isActive = index + 1 === activeIndex;
+
+      label.classList.toggle('font-gradient', isActive);
+      label.classList.toggle('tab-opacity', !isActive);
+    });
+  });
 }
 
-function showTabs(index) {
-  var tabs = document.getElementsByClassName('tabs');
-  var link = document.getElementsByClassName('tabs-link');
-  var i;
-
-  // Reset all tabs to hide them
-  for (i = 0; i < tabs.length; i++) {
-    tabs[i].style.display = 'none';
-  }
-
-  // Reset all tab to remove 'font-gradient' class
-  for (i = 0; i < link.length; i++) {
-    link[i].classList.remove('font-gradient');
-    link[i].classList.add('tab-opacity');
-  }
-
-  // Adjust index for circular carousel
-  if (index > tabs.length) {
-    tabIndex = 1;
-  }
-  if (index < 1) {
-    tabIndex = tabs.length;
-  }
-
-  // Display the current slide
-  tabs[tabIndex - 1].style.display = 'block';
-
-  // Add 'font-gradient' class to the corresponding tab
-  link[tabIndex - 1].classList.add('font-gradient');
-  link[tabIndex - 1].classList.remove('tab-opacity');
-}
-
-// Tabs 2
-var tabIndex2 = 1;
-showTabs2(tabIndex2);
-
-// Thumbnail image controls
+// Preserve the existing mobile HTML handler.
 function currentTab2(index) {
-  showTabs2((tabIndex2 = index));
+  currentTab(index);
 }
 
-function showTabs2(index) {
-  var tabs2 = document.getElementsByClassName('tabs2');
-  var link2 = document.getElementsByClassName('tabs-link2');
-  var i;
-
-  // Reset all tabs to hide them
-  for (i = 0; i < tabs2.length; i++) {
-    tabs2[i].style.display = 'none';
-  }
-
-  // Reset all tab to remove 'font-gradient' class
-  for (i = 0; i < link2.length; i++) {
-    link2[i].classList.remove('font-gradient');
-    link2[i].classList.add('tab-opacity');
-  }
-
-  // Adjust index for circular carousel
-  if (index > tabs2.length) {
-    tabIndex2 = 1;
-  }
-  if (index < 1) {
-    tabIndex2 = tabs2.length;
-  }
-
-  // Display the current slide
-  tabs2[tabIndex2 - 1].style.display = 'block';
-
-  // Add 'font-gradient' class to the corresponding tab
-  link2[tabIndex2 - 1].classList.add('font-gradient');
-  link2[tabIndex2 - 1].classList.remove('tab-opacity');
-}
+// Initialize interactive components.
+currentSlide(1);
+currentTab(1);
 
 // Expose handlers used by inline HTML event attributes.
 Object.assign(window, {
