@@ -441,9 +441,20 @@ h2.font-title,
   outline-offset: 4px;
 }
 
+/* Consistent desktop content width */
 @media (min-width: 1200px) {
-  .hero-links {
+  #home .hero-links,
+  #about-us > .container-fluid > .container,
+  #expertise > .container-fluid > .container,
+  #get-started > .container-fluid > .container,
+  .get-started-section > .container,
+  #what-we-do > .container,
+  #footer-lg > .container {
     max-width: min(86.667vw, 1248px);
+  }
+
+  #home .hero-links {
+    padding-inline: 0;
   }
 }
 
