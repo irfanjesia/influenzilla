@@ -788,6 +788,20 @@ body.mobile-menu-open {
 }
 
 /* Expertise tab layout */
+.expertise-tab {
+  appearance: none;
+  border: 0;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+}
+
+.expertise-tab:focus-visible {
+  outline: 2px solid #c6f1f7;
+  outline-offset: -4px;
+}
+
 .expertise-tab-list > .col {
   display: flex;
   align-items: center;
@@ -856,6 +870,10 @@ body.mobile-menu-open {
 
   #expertise-2 .expertise-section > .container {
     max-width: none;
+  }
+
+  #expertise-2 .expertise-tab {
+    text-align: center;
   }
 
   #expertise-2 .expertise-tab-list > .col {

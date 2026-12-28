@@ -551,29 +551,54 @@
                   <div class="col m-2">
                     <div
                       class="row row-cols-3 flex-nowrap border-top border-white expertise-tab-list"
+                      role="tablist"
+                      aria-label="Expertise"
                     >
-                      <div
-                        class="col border-start border-end border-white"
-                        onclick="currentTab(1)"
-                        role="button"
+                      <button
+                        type="button"
+                        id="branding-tab"
+                        class="col expertise-tab border-start border-end border-white"
+                        role="tab"
+                        aria-controls="branding-panel"
+                        aria-selected="true"
                       >
-                        <p class="h2 tabs-link font-gradient font-title tab-opacity">Branding</p>
-                      </div>
-                      <div
-                        class="col border-end border-white"
-                        onclick="currentTab(2)"
-                        role="button"
+                        <span class="h2 tabs-link font-gradient font-title">Branding</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        id="design-tab"
+                        class="col expertise-tab border-end border-white"
+                        role="tab"
+                        aria-controls="design-panel"
+                        aria-selected="false"
+                        tabindex="-1"
                       >
-                        <p class="h2 tabs-link font-title tab-opacity">Design</p>
-                      </div>
-                      <div class="col border-end" onclick="currentTab(3)" role="button">
-                        <p class="h2 tabs-link font-title tab-opacity">Marketing</p>
-                      </div>
+                        <span class="h2 tabs-link font-title tab-opacity">Design</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        id="marketing-tab"
+                        class="col expertise-tab border-end border-white"
+                        role="tab"
+                        aria-controls="marketing-panel"
+                        aria-selected="false"
+                        tabindex="-1"
+                      >
+                        <span class="h2 tabs-link font-title tab-opacity">Marketing</span>
+                      </button>
                     </div>
 
                     <div class="row">
                       <div class="col position-relative border border-white">
-                        <div class="tabs">
+                        <div
+                          class="tabs"
+                          id="branding-panel"
+                          role="tabpanel"
+                          aria-labelledby="branding-tab"
+                          tabindex="0"
+                        >
                           <div class="row px-5 pt-4">
                             <div class="col">
                               <img src="img/branding.svg" class="img-fluid" alt="tab-img" />
@@ -597,7 +622,13 @@
                           </div>
                         </div>
 
-                        <div class="tabs">
+                        <div
+                          class="tabs"
+                          id="design-panel"
+                          role="tabpanel"
+                          aria-labelledby="design-tab"
+                          tabindex="0"
+                        >
                           <div class="row px-5 pt-4">
                             <div class="col">
                               <img src="img/design.svg" class="img-fluid" alt="tab-img" />
@@ -620,7 +651,13 @@
                           </div>
                         </div>
 
-                        <div class="tabs">
+                        <div
+                          class="tabs"
+                          id="marketing-panel"
+                          role="tabpanel"
+                          aria-labelledby="marketing-tab"
+                          tabindex="0"
+                        >
                           <div class="row px-5 pt-4">
                             <div class="col">
                               <img src="img/marketing.svg" class="img-fluid" alt="tab-img" />
@@ -701,25 +738,54 @@
               <div class="col">
                 <div
                   class="row row-cols-3 flex-nowrap border-top border-white text-center expertise-tab-list"
+                  role="tablist"
+                  aria-label="Expertise"
                 >
-                  <div
-                    class="col border-start border-end border-white"
-                    onclick="currentTab2(1)"
-                    role="button"
+                  <button
+                    type="button"
+                    id="mobile-branding-tab"
+                    class="col expertise-tab border-start border-end border-white"
+                    role="tab"
+                    aria-controls="mobile-branding-panel"
+                    aria-selected="true"
                   >
-                    <p class="tabs-link2 font-gradient font-title tab-opacity mb-0">Branding</p>
-                  </div>
-                  <div class="col border-end border-white" onclick="currentTab2(2)" role="button">
-                    <p class="tabs-link2 font-title tab-opacity mb-0">Design</p>
-                  </div>
-                  <div class="col border-end" onclick="currentTab2(3)" role="button">
-                    <p class="tabs-link2 font-title tab-opacity mb-0">Marketing</p>
-                  </div>
+                    <span class="tabs-link2 font-gradient font-title mb-0">Branding</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    id="mobile-design-tab"
+                    class="col expertise-tab border-end border-white"
+                    role="tab"
+                    aria-controls="mobile-design-panel"
+                    aria-selected="false"
+                    tabindex="-1"
+                  >
+                    <span class="tabs-link2 font-title tab-opacity mb-0">Design</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    id="mobile-marketing-tab"
+                    class="col expertise-tab border-end border-white"
+                    role="tab"
+                    aria-controls="mobile-marketing-panel"
+                    aria-selected="false"
+                    tabindex="-1"
+                  >
+                    <span class="tabs-link2 font-title tab-opacity mb-0">Marketing</span>
+                  </button>
                 </div>
 
                 <div class="row border border-white">
                   <div class="col position-relative">
-                    <div class="tabs2">
+                    <div
+                      class="tabs2"
+                      id="mobile-branding-panel"
+                      role="tabpanel"
+                      aria-labelledby="mobile-branding-tab"
+                      tabindex="0"
+                    >
                       <div class="row pt-4">
                         <div class="col">
                           <img src="img/branding.svg" class="img-fluid" alt="tab-img" />
@@ -742,7 +808,13 @@
                       </div>
                     </div>
 
-                    <div class="tabs2">
+                    <div
+                      class="tabs2"
+                      id="mobile-design-panel"
+                      role="tabpanel"
+                      aria-labelledby="mobile-design-tab"
+                      tabindex="0"
+                    >
                       <div class="row pt-4">
                         <div class="col">
                           <img src="img/design.svg" class="img-fluid" alt="tab-img" />
@@ -765,7 +837,13 @@
                       </div>
                     </div>
 
-                    <div class="tabs2">
+                    <div
+                      class="tabs2"
+                      id="mobile-marketing-panel"
+                      role="tabpanel"
+                      aria-labelledby="mobile-marketing-tab"
+                      tabindex="0"
+                    >
                       <div class="row pt-4">
                         <div class="col">
                           <img src="img/marketing.svg" class="img-fluid" alt="tab-img" />
