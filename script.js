@@ -15,6 +15,8 @@ function setVisiblePanel(panels, activeIndex) {
 // Carousel
 const slides = [...document.querySelectorAll('.slides')];
 const slideIndicators = [...document.querySelectorAll('.tab-link')];
+const carouselControls = [...document.querySelectorAll('[data-carousel-step]')];
+const carouselStatus = document.getElementById('carousel-status');
 
 let slideIndex = 1;
 
@@ -26,13 +28,32 @@ function currentSlide(index) {
   setVisiblePanel(slides, slideIndex);
 
   slideIndicators.forEach((indicator, index) => {
-    indicator.classList.toggle('current', index + 1 === slideIndex);
+    const isActive = index + 1 === slideIndex;
+
+    indicator.classList.toggle('current', isActive);
+    indicator.setAttribute('aria-current', String(isActive));
   });
+
+  if (carouselStatus) {
+    carouselStatus.textContent = `Project slide ${slideIndex} of ${slides.length}`;
+  }
 }
 
 function plusSlides(offset) {
   currentSlide(slideIndex + offset);
 }
+
+carouselControls.forEach((control) => {
+  control.addEventListener('click', () => {
+    plusSlides(Number(control.dataset.carouselStep));
+  });
+});
+
+slideIndicators.forEach((indicator, index) => {
+  indicator.addEventListener('click', () => {
+    currentSlide(index + 1);
+  });
+});
 
 // Expertise tabs
 const expertiseGroups = [
@@ -108,12 +129,6 @@ expertiseGroups.forEach(({ controls }) => {
 // Initialize interactive components
 currentSlide(1);
 currentTab(1);
-
-// Expose remaining inline HTML handlers
-Object.assign(window, {
-  plusSlides,
-  currentSlide,
-});
 
 // Mobile navigation
 const mobileMenu = document.getElementById('mobile-menu');

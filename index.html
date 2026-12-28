@@ -1042,7 +1042,7 @@
         </div>
       </section>
 
-      <section id="what-we-do">
+      <section id="what-we-do" aria-label="Client projects" aria-roledescription="carousel">
         <div class="container">
           <div class="row">
             <div class="col do-title py-5 px-0">
@@ -1065,15 +1065,32 @@
                 id="view-btn"
                 class="row carousel-button position-absolute m-0 border border-white"
               >
-                <div class="col-auto border-end border-white prev" onclick="plusSlides(-1)">
-                  <a class="prev">&#10094;</a>
-                </div>
-                <div class="col-auto next" onclick="plusSlides(1)">
-                  <a class="next">&#10095;</a>
-                </div>
+                <button
+                  type="button"
+                  class="col-auto carousel-control border-end border-white prev"
+                  data-carousel-step="-1"
+                  aria-label="Previous project slide"
+                >
+                  &#10094;
+                </button>
+
+                <button
+                  type="button"
+                  class="col-auto carousel-control next"
+                  data-carousel-step="1"
+                  aria-label="Next project slide"
+                >
+                  &#10095;
+                </button>
               </div>
 
-              <div class="slides">
+              <div
+                class="slides"
+                id="project-slide-1"
+                role="group"
+                aria-roledescription="slide"
+                aria-label="1 of 3"
+              >
                 <div class="tab1-lg">
                   <div class="row">
                     <div class="col tab-1a project-card">
@@ -1129,7 +1146,13 @@
                 </div>
               </div>
 
-              <div class="slides">
+              <div
+                class="slides"
+                id="project-slide-2"
+                role="group"
+                aria-roledescription="slide"
+                aria-label="2 of 3"
+              >
                 <div class="tab2-lg">
                   <div class="row">
                     <div class="col tab-2a project-card">
@@ -1185,7 +1208,13 @@
                 </div>
               </div>
 
-              <div class="slides">
+              <div
+                class="slides"
+                id="project-slide-3"
+                role="group"
+                aria-roledescription="slide"
+                aria-label="3 of 3"
+              >
                 <div class="tab3-lg">
                   <div class="row">
                     <div class="col tab-3a project-card">
@@ -1245,15 +1274,37 @@
             </div>
           </div>
 
-          <div class="text-center p-3">
-            <img
+          <div class="text-center p-3" role="group" aria-label="Choose project slide">
+            <button
+              type="button"
               class="tab-link p-3 current"
-              src="img/inactive-tab.svg"
-              onclick="currentSlide(1)"
-            />
-            <img class="tab-link p-3" src="img/inactive-tab.svg" onclick="currentSlide(2)" />
-            <img class="tab-link p-3" src="img/inactive-tab.svg" onclick="currentSlide(3)" />
+              aria-label="Show project slide 1"
+              aria-controls="project-slide-1"
+              aria-current="true"
+            >
+              <img src="img/inactive-tab.svg" alt="" />
+            </button>
+
+            <button
+              type="button"
+              class="tab-link p-3"
+              aria-label="Show project slide 2"
+              aria-controls="project-slide-2"
+            >
+              <img src="img/inactive-tab.svg" alt="" />
+            </button>
+
+            <button
+              type="button"
+              class="tab-link p-3"
+              aria-label="Show project slide 3"
+              aria-controls="project-slide-3"
+            >
+              <img src="img/inactive-tab.svg" alt="" />
+            </button>
           </div>
+
+          <p id="carousel-status" class="visually-hidden" aria-live="polite" aria-atomic="true"></p>
         </div>
       </section>
     </main>

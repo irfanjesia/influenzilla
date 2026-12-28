@@ -347,12 +347,27 @@ h2.font-title,
   right: 0;
 }
 
-.current {
+/* Accessible carousel controls */
+.carousel-control,
+.tab-link {
+  appearance: none;
+  border: 0;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.tab-link > img {
+  display: block;
+}
+
+.tab-link.current > img {
   content: url('img/current-tab.svg');
 }
 
-.tab-link {
-  cursor: pointer;
+.carousel-control:focus-visible,
+.tab-link:focus-visible {
+  outline: 2px solid #c6f1f7;
+  outline-offset: -4px;
 }
 
 /* Project cards */
