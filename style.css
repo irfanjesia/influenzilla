@@ -77,7 +77,6 @@ hr {
   font-size: 12px;
 }
 
-/* ~~~~~~~ */
 .spacing {
   font-family: Unbounded;
   font-size: 48px;
@@ -269,10 +268,10 @@ hr {
   display: none;
 }
 
-/* Media query for 430px */
-@media only screen and (max-width: 430px) {
+/* Mobile layout */
+@media (max-width: 767.98px) {
   #home-2 {
-    display: inline-block;
+    display: block;
     background-image: url('img/home-background.png');
     background-position: center;
     background-repeat: no-repeat;
@@ -284,7 +283,7 @@ hr {
   }
 
   #footer-sm {
-    display: inline-block;
+    display: block;
   }
 
   #footer-lg {
@@ -292,7 +291,7 @@ hr {
   }
 
   #expertise-2 {
-    display: inline-block;
+    display: block;
   }
 
   #expertise {
@@ -304,7 +303,7 @@ hr {
   }
 
   #get-started-2 {
-    display: inline-block;
+    display: block;
     background-image: url('img/get-started-background.png');
     background-position: center;
     background-repeat: no-repeat;
@@ -316,7 +315,7 @@ hr {
   }
 
   #about-us-2 {
-    display: inline-block;
+    display: block;
   }
 
   #about-us {
@@ -332,7 +331,7 @@ hr {
   }
 
   .get-started-section-2 {
-    display: inline-block;
+    display: block;
   }
 
   .get-started-section {
