@@ -1,0 +1,24 @@
+{
+  "name": "influenzilla",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Responsive marketing agency website built with HTML, CSS, JavaScript, and Bootstrap.",
+  "packageManager": "pnpm@10.34.10",
+  "scripts": {
+    "dev": "http-server . -a 127.0.0.1 -p 4200 -c-1",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "oxlint .",
+    "validate:html": "html-validate index.html",
+    "validate": "pnpm format:check && pnpm lint && pnpm validate:html"
+  },
+  "engines": {
+    "node": "24.x"
+  },
+  "devDependencies": {
+    "html-validate": "11.30.0",
+    "http-server": "14.1.1",
+    "oxlint": "1.100.0",
+    "prettier": "3.10.3"
+  }
+}

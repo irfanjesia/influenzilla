@@ -1,20 +1,20 @@
 // Carousel
 var slideIndex = 1;
-showSlides (slideIndex);
+showSlides(slideIndex);
 
 // Next & prev control
-function plusSlides (index) {
-  showSlides ((slideIndex += index));
+function plusSlides(index) {
+  showSlides((slideIndex += index));
 }
 
 // Thumbnail image controls
-function currentSlide (index) {
-  showSlides ((slideIndex = index));
+function currentSlide(index) {
+  showSlides((slideIndex = index));
 }
 
-function showSlides (index) {
-  var slides = document.getElementsByClassName ('slides');
-  var tab = document.getElementsByClassName ('tab-link');
+function showSlides(index) {
+  var slides = document.getElementsByClassName('slides');
+  var tab = document.getElementsByClassName('tab-link');
   var i;
 
   // Reset all slides to hide them
@@ -24,7 +24,7 @@ function showSlides (index) {
 
   // Reset all tab to remove 'current' class
   for (i = 0; i < tab.length; i++) {
-    tab[i].classList.remove ('current');
+    tab[i].classList.remove('current');
   }
 
   // Adjust index for circular carousel
@@ -39,21 +39,21 @@ function showSlides (index) {
   slides[slideIndex - 1].style.display = 'block';
 
   // Add 'current' class to the corresponding tab
-  tab[slideIndex - 1].classList.add ('current');
+  tab[slideIndex - 1].classList.add('current');
 }
 
 // Tabs
 var tabIndex = 1;
-showTabs (tabIndex);
+showTabs(tabIndex);
 
 // Thumbnail image controls
-function currentTab (index) {
-  showTabs ((tabIndex = index));
+function currentTab(index) {
+  showTabs((tabIndex = index));
 }
 
-function showTabs (index) {
-  var tabs = document.getElementsByClassName ('tabs');
-  var link = document.getElementsByClassName ('tabs-link');
+function showTabs(index) {
+  var tabs = document.getElementsByClassName('tabs');
+  var link = document.getElementsByClassName('tabs-link');
   var i;
 
   // Reset all tabs to hide them
@@ -63,8 +63,8 @@ function showTabs (index) {
 
   // Reset all tab to remove 'font-gradient' class
   for (i = 0; i < link.length; i++) {
-    link[i].classList.remove ('font-gradient');
-    link[i].classList.add ('tab-opacity');
+    link[i].classList.remove('font-gradient');
+    link[i].classList.add('tab-opacity');
   }
 
   // Adjust index for circular carousel
@@ -79,22 +79,22 @@ function showTabs (index) {
   tabs[tabIndex - 1].style.display = 'block';
 
   // Add 'font-gradient' class to the corresponding tab
-  link[tabIndex - 1].classList.add ('font-gradient');
-  link[tabIndex - 1].classList.remove ('tab-opacity');
+  link[tabIndex - 1].classList.add('font-gradient');
+  link[tabIndex - 1].classList.remove('tab-opacity');
 }
 
 // Tabs 2
 var tabIndex2 = 1;
-showTabs2 (tabIndex2);
+showTabs2(tabIndex2);
 
 // Thumbnail image controls
-function currentTab2 (index) {
-  showTabs2 ((tabIndex2 = index));
+function currentTab2(index) {
+  showTabs2((tabIndex2 = index));
 }
 
-function showTabs2 (index) {
-  var tabs2 = document.getElementsByClassName ('tabs2');
-  var link2 = document.getElementsByClassName ('tabs-link2');
+function showTabs2(index) {
+  var tabs2 = document.getElementsByClassName('tabs2');
+  var link2 = document.getElementsByClassName('tabs-link2');
   var i;
 
   // Reset all tabs to hide them
@@ -104,8 +104,8 @@ function showTabs2 (index) {
 
   // Reset all tab to remove 'font-gradient' class
   for (i = 0; i < link2.length; i++) {
-    link2[i].classList.remove ('font-gradient');
-    link2[i].classList.add ('tab-opacity');
+    link2[i].classList.remove('font-gradient');
+    link2[i].classList.add('tab-opacity');
   }
 
   // Adjust index for circular carousel
@@ -120,6 +120,14 @@ function showTabs2 (index) {
   tabs2[tabIndex2 - 1].style.display = 'block';
 
   // Add 'font-gradient' class to the corresponding tab
-  link2[tabIndex2 - 1].classList.add ('font-gradient');
-  link2[tabIndex2 - 1].classList.remove ('tab-opacity');
+  link2[tabIndex2 - 1].classList.add('font-gradient');
+  link2[tabIndex2 - 1].classList.remove('tab-opacity');
 }
+
+// Expose handlers used by inline HTML event attributes.
+Object.assign(window, {
+  plusSlides,
+  currentSlide,
+  currentTab,
+  currentTab2,
+});
