@@ -1,3 +1,8 @@
+:root {
+  --mobile-gutter: 20px;
+  --mobile-header-height: 60px;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -388,19 +393,7 @@ h2.font-title,
 
 /* Header layout */
 #home-2 .header {
-  padding: 30px 20px;
-}
-
-#home-2 .header > .container > .row {
-  min-height: 60px;
-}
-
-#home-2 .header .col-7 {
-  width: 66%;
-}
-
-#home-2 .header .col-5 {
-  width: 34%;
+  padding: 30px var(--mobile-gutter);
 }
 
 /* Large desktop header */
@@ -438,6 +431,83 @@ h2.font-title,
     padding: 0.5rem !important;
     font-size: 0.75rem;
   }
+}
+
+/* Mobile navigation menu */
+.mobile-menu-trigger {
+  appearance: none;
+  border: 0;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+body.mobile-menu-open {
+  overflow: hidden;
+}
+
+#mobile-menu {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 30px var(--mobile-gutter);
+  border: 0;
+  background-color: #111111;
+  color: white;
+  overflow-y: auto;
+}
+
+#mobile-menu::backdrop {
+  background-color: #111111;
+}
+
+.mobile-menu-header {
+  display: grid;
+  grid-template-columns: 66% 34%;
+  min-height: var(--mobile-header-height);
+  border: 2px solid white;
+}
+
+.mobile-menu-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.mobile-menu-action {
+  border-inline-start: 2px solid white;
+  font-size: 0.75rem;
+}
+
+.mobile-menu-nav {
+  display: grid;
+  margin-top: 20px;
+}
+
+.mobile-menu-item {
+  display: flex;
+  min-height: 59px;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid white;
+  color: white;
+  font-size: 0.75rem;
+  text-decoration: none;
+}
+
+.mobile-menu-trigger:focus-visible,
+.mobile-menu-item:focus-visible {
+  outline: 2px solid #c6f1f7;
+  outline-offset: -4px;
 }
 
 /* Footer spacing */
@@ -565,11 +635,24 @@ h2.font-title,
     display: none;
   }
 
-  .link-btn-2 {
+  #home-2 .link-btn-2 {
     display: flex;
     min-height: 180px;
     align-items: center;
-    padding: 12px 20px 0;
+    padding: 12px var(--mobile-gutter) 0;
+  }
+
+  #home-2 .hero-links,
+  #footer-sm > .container-fluid > .container {
+    max-width: none;
+  }
+
+  #home-2 .hero-links {
+    padding-inline: 0;
+  }
+
+  #footer-sm > .container-fluid {
+    padding-inline: var(--mobile-gutter);
   }
 
   .hero-links {

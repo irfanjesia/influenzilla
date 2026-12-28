@@ -131,3 +131,34 @@ Object.assign(window, {
   currentTab,
   currentTab2,
 });
+
+// Mobile navigation
+const mobileMenu = document.getElementById('mobile-menu');
+const mobileMenuBreakpoint = window.matchMedia('(max-width: 767.98px)');
+
+document.querySelectorAll('[data-menu-open]').forEach((button) => {
+  button.addEventListener('click', () => {
+    mobileMenu.showModal();
+    document.body.classList.add('mobile-menu-open');
+  });
+});
+
+mobileMenu.querySelector('[data-menu-close]').addEventListener('click', () => {
+  mobileMenu.close();
+});
+
+mobileMenu.querySelectorAll('a[href]').forEach((link) => {
+  link.addEventListener('click', () => {
+    mobileMenu.close();
+  });
+});
+
+mobileMenu.addEventListener('close', () => {
+  document.body.classList.remove('mobile-menu-open');
+});
+
+mobileMenuBreakpoint.addEventListener('change', (event) => {
+  if (!event.matches && mobileMenu.open) {
+    mobileMenu.close();
+  }
+});
