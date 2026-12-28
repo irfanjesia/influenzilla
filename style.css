@@ -3,7 +3,7 @@ html {
 }
 
 body {
-  font-family: 'Inter' !important;
+  font-family: 'Inter', sans-serif !important;
   background-color: #111111 !important;
   color: white !important;
 
@@ -35,7 +35,15 @@ hr {
 
 /* Font */
 .font-title {
-  font-family: 'Unbounded' !important;
+  font-family: 'Unbounded', sans-serif !important;
+}
+
+/* Section headings */
+h2.font-title,
+.font-title > h2,
+#home .font-title .h1,
+#home-2 .font-title.h1 {
+  font-weight: 300;
 }
 
 .tab-opacity {
