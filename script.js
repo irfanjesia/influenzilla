@@ -132,31 +132,69 @@ currentTab(1);
 
 // Mobile navigation
 const mobileMenu = document.getElementById('mobile-menu');
+const mobileMenuTriggers = [...document.querySelectorAll('[data-menu-open]')];
+const mobileMenuClose = mobileMenu?.querySelector('[data-menu-close]');
 const mobileMenuBreakpoint = window.matchMedia('(max-width: 767.98px)');
 
-document.querySelectorAll('[data-menu-open]').forEach((button) => {
-  button.addEventListener('click', () => {
-    mobileMenu.showModal();
-    document.body.classList.add('mobile-menu-open');
-  });
-});
+let menuTrigger = null;
+let menuDestination = null;
 
-mobileMenu.querySelector('[data-menu-close]').addEventListener('click', () => {
+function updateMobileMenuState(isOpen) {
+  document.body.classList.toggle('mobile-menu-open', isOpen);
+
+  mobileMenuTriggers.forEach((trigger) => {
+    trigger.setAttribute('aria-expanded', String(isOpen));
+  });
+}
+
+function closeMobileMenu() {
+  if (!mobileMenu?.open) return;
+
+  updateMobileMenuState(false);
   mobileMenu.close();
-});
+}
 
-mobileMenu.querySelectorAll('a[href]').forEach((link) => {
-  link.addEventListener('click', () => {
-    mobileMenu.close();
+if (mobileMenu && mobileMenuClose) {
+  mobileMenuTriggers.forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      if (mobileMenu.open || !mobileMenuBreakpoint.matches) return;
+
+      menuTrigger = trigger;
+      menuDestination = null;
+
+      mobileMenu.showModal();
+      updateMobileMenuState(true);
+      mobileMenuClose.focus();
+    });
   });
-});
 
-mobileMenu.addEventListener('close', () => {
-  document.body.classList.remove('mobile-menu-open');
-});
+  mobileMenuClose.addEventListener('click', closeMobileMenu);
 
-mobileMenuBreakpoint.addEventListener('change', (event) => {
-  if (!event.matches && mobileMenu.open) {
-    mobileMenu.close();
-  }
-});
+  mobileMenu.querySelectorAll('a[href]').forEach((link) => {
+    link.addEventListener('click', () => {
+      menuDestination = document.getElementById(link.hash.slice(1));
+      closeMobileMenu();
+    });
+  });
+
+  mobileMenu.addEventListener('close', () => {
+    updateMobileMenuState(false);
+
+    if (menuDestination?.getClientRects().length) {
+      menuDestination.focus({ preventScroll: true });
+    } else if (menuTrigger?.getClientRects().length) {
+      menuTrigger.focus({ preventScroll: true });
+    } else {
+      document.getElementById('main-content')?.focus({ preventScroll: true });
+    }
+
+    menuTrigger = null;
+    menuDestination = null;
+  });
+
+  mobileMenuBreakpoint.addEventListener('change', (event) => {
+    if (!event.matches && mobileMenu.open) {
+      closeMobileMenu();
+    }
+  });
+}
