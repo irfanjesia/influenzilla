@@ -65,7 +65,7 @@
     ></noscript>
     <!-- End Google Tag Manager (noscript) -->
 
-    <main id="main-content">
+    <main id="main-content" tabindex="-1">
       <h1 class="visually-hidden">Influence your audience</h1>
       <section id="home">
         <div class="hero-main">
@@ -88,17 +88,23 @@
                   </div>
                 </div>
 
-                <div class="col-8 menu border-start border-white">
+                <div
+                  class="col-8 menu border-start border-white"
+                  role="navigation"
+                  aria-label="Desktop navigation"
+                >
                   <div class="row text-center border-bottom border-white">
-                    <div class="col border-end border-white p-3">
-                      <p class="mb-0">ABOUT</p>
-                    </div>
-                    <div class="col border-end border-white p-3">
-                      <p class="mb-0">SERVICES</p>
-                    </div>
-                    <div class="col border-end border-white p-3">
-                      <p class="mb-0">CASES</p>
-                    </div>
+                    <a class="col desktop-nav-link border-end border-white p-3" href="#about-us">
+                      ABOUT
+                    </a>
+
+                    <a class="col desktop-nav-link border-end border-white p-3" href="#expertise">
+                      SERVICES
+                    </a>
+
+                    <a class="col desktop-nav-link border-end border-white p-3" href="#what-we-do">
+                      CASES
+                    </a>
                     <div class="col border-end border-white p-3">
                       <p class="mb-0">TEAM</p>
                     </div>
@@ -211,6 +217,7 @@
                 data-menu-open
                 aria-haspopup="dialog"
                 aria-controls="mobile-menu"
+                aria-expanded="false"
               >
                 MENU
               </button>
@@ -279,7 +286,7 @@
         </nav>
       </section>
 
-      <section id="about-us">
+      <section id="about-us" tabindex="-1">
         <div class="container-fluid about-intro">
           <div class="container">
             <div class="row">
@@ -383,7 +390,7 @@
         </div>
       </section>
 
-      <section id="about-us-2">
+      <section id="about-us-2" tabindex="-1">
         <div class="container-fluid about-intro">
           <div class="container">
             <div class="row">
@@ -486,7 +493,7 @@
         </div>
       </section>
 
-      <section id="expertise">
+      <section id="expertise" tabindex="-1">
         <div class="container-fluid expertise-section">
           <div class="container">
             <div class="row">
@@ -551,29 +558,54 @@
                   <div class="col m-2">
                     <div
                       class="row row-cols-3 flex-nowrap border-top border-white expertise-tab-list"
+                      role="tablist"
+                      aria-label="Expertise"
                     >
-                      <div
-                        class="col border-start border-end border-white"
-                        onclick="currentTab(1)"
-                        role="button"
+                      <button
+                        type="button"
+                        id="branding-tab"
+                        class="col expertise-tab border-start border-end border-white"
+                        role="tab"
+                        aria-controls="branding-panel"
+                        aria-selected="true"
                       >
-                        <p class="h2 tabs-link font-gradient font-title tab-opacity">Branding</p>
-                      </div>
-                      <div
-                        class="col border-end border-white"
-                        onclick="currentTab(2)"
-                        role="button"
+                        <span class="h2 tabs-link font-gradient font-title">Branding</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        id="design-tab"
+                        class="col expertise-tab border-end border-white"
+                        role="tab"
+                        aria-controls="design-panel"
+                        aria-selected="false"
+                        tabindex="-1"
                       >
-                        <p class="h2 tabs-link font-title tab-opacity">Design</p>
-                      </div>
-                      <div class="col border-end" onclick="currentTab(3)" role="button">
-                        <p class="h2 tabs-link font-title tab-opacity">Marketing</p>
-                      </div>
+                        <span class="h2 tabs-link font-title tab-opacity">Design</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        id="marketing-tab"
+                        class="col expertise-tab border-end border-white"
+                        role="tab"
+                        aria-controls="marketing-panel"
+                        aria-selected="false"
+                        tabindex="-1"
+                      >
+                        <span class="h2 tabs-link font-title tab-opacity">Marketing</span>
+                      </button>
                     </div>
 
                     <div class="row">
                       <div class="col position-relative border border-white">
-                        <div class="tabs">
+                        <div
+                          class="tabs"
+                          id="branding-panel"
+                          role="tabpanel"
+                          aria-labelledby="branding-tab"
+                          tabindex="0"
+                        >
                           <div class="row px-5 pt-4">
                             <div class="col">
                               <img src="img/branding.svg" class="img-fluid" alt="tab-img" />
@@ -597,7 +629,13 @@
                           </div>
                         </div>
 
-                        <div class="tabs">
+                        <div
+                          class="tabs"
+                          id="design-panel"
+                          role="tabpanel"
+                          aria-labelledby="design-tab"
+                          tabindex="0"
+                        >
                           <div class="row px-5 pt-4">
                             <div class="col">
                               <img src="img/design.svg" class="img-fluid" alt="tab-img" />
@@ -620,7 +658,13 @@
                           </div>
                         </div>
 
-                        <div class="tabs">
+                        <div
+                          class="tabs"
+                          id="marketing-panel"
+                          role="tabpanel"
+                          aria-labelledby="marketing-tab"
+                          tabindex="0"
+                        >
                           <div class="row px-5 pt-4">
                             <div class="col">
                               <img src="img/marketing.svg" class="img-fluid" alt="tab-img" />
@@ -665,7 +709,7 @@
         </div>
       </section>
 
-      <section id="expertise-2">
+      <section id="expertise-2" tabindex="-1">
         <div class="container-fluid expertise-section">
           <div class="container">
             <div class="row py-3">
@@ -701,25 +745,54 @@
               <div class="col">
                 <div
                   class="row row-cols-3 flex-nowrap border-top border-white text-center expertise-tab-list"
+                  role="tablist"
+                  aria-label="Expertise"
                 >
-                  <div
-                    class="col border-start border-end border-white"
-                    onclick="currentTab2(1)"
-                    role="button"
+                  <button
+                    type="button"
+                    id="mobile-branding-tab"
+                    class="col expertise-tab border-start border-end border-white"
+                    role="tab"
+                    aria-controls="mobile-branding-panel"
+                    aria-selected="true"
                   >
-                    <p class="tabs-link2 font-gradient font-title tab-opacity mb-0">Branding</p>
-                  </div>
-                  <div class="col border-end border-white" onclick="currentTab2(2)" role="button">
-                    <p class="tabs-link2 font-title tab-opacity mb-0">Design</p>
-                  </div>
-                  <div class="col border-end" onclick="currentTab2(3)" role="button">
-                    <p class="tabs-link2 font-title tab-opacity mb-0">Marketing</p>
-                  </div>
+                    <span class="tabs-link2 font-gradient font-title mb-0">Branding</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    id="mobile-design-tab"
+                    class="col expertise-tab border-end border-white"
+                    role="tab"
+                    aria-controls="mobile-design-panel"
+                    aria-selected="false"
+                    tabindex="-1"
+                  >
+                    <span class="tabs-link2 font-title tab-opacity mb-0">Design</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    id="mobile-marketing-tab"
+                    class="col expertise-tab border-end border-white"
+                    role="tab"
+                    aria-controls="mobile-marketing-panel"
+                    aria-selected="false"
+                    tabindex="-1"
+                  >
+                    <span class="tabs-link2 font-title tab-opacity mb-0">Marketing</span>
+                  </button>
                 </div>
 
                 <div class="row border border-white">
                   <div class="col position-relative">
-                    <div class="tabs2">
+                    <div
+                      class="tabs2"
+                      id="mobile-branding-panel"
+                      role="tabpanel"
+                      aria-labelledby="mobile-branding-tab"
+                      tabindex="0"
+                    >
                       <div class="row pt-4">
                         <div class="col">
                           <img src="img/branding.svg" class="img-fluid" alt="tab-img" />
@@ -742,7 +815,13 @@
                       </div>
                     </div>
 
-                    <div class="tabs2">
+                    <div
+                      class="tabs2"
+                      id="mobile-design-panel"
+                      role="tabpanel"
+                      aria-labelledby="mobile-design-tab"
+                      tabindex="0"
+                    >
                       <div class="row pt-4">
                         <div class="col">
                           <img src="img/design.svg" class="img-fluid" alt="tab-img" />
@@ -765,7 +844,13 @@
                       </div>
                     </div>
 
-                    <div class="tabs2">
+                    <div
+                      class="tabs2"
+                      id="mobile-marketing-panel"
+                      role="tabpanel"
+                      aria-labelledby="mobile-marketing-tab"
+                      tabindex="0"
+                    >
                       <div class="row pt-4">
                         <div class="col">
                           <img src="img/marketing.svg" class="img-fluid" alt="tab-img" />
@@ -964,7 +1049,12 @@
         </div>
       </section>
 
-      <section id="what-we-do">
+      <section
+        id="what-we-do"
+        aria-label="Client projects"
+        aria-roledescription="carousel"
+        tabindex="-1"
+      >
         <div class="container">
           <div class="row">
             <div class="col do-title py-5 px-0">
@@ -987,15 +1077,32 @@
                 id="view-btn"
                 class="row carousel-button position-absolute m-0 border border-white"
               >
-                <div class="col-auto border-end border-white prev" onclick="plusSlides(-1)">
-                  <a class="prev">&#10094;</a>
-                </div>
-                <div class="col-auto next" onclick="plusSlides(1)">
-                  <a class="next">&#10095;</a>
-                </div>
+                <button
+                  type="button"
+                  class="col-auto carousel-control border-end border-white prev"
+                  data-carousel-step="-1"
+                  aria-label="Previous project slide"
+                >
+                  &#10094;
+                </button>
+
+                <button
+                  type="button"
+                  class="col-auto carousel-control next"
+                  data-carousel-step="1"
+                  aria-label="Next project slide"
+                >
+                  &#10095;
+                </button>
               </div>
 
-              <div class="slides">
+              <div
+                class="slides"
+                id="project-slide-1"
+                role="group"
+                aria-roledescription="slide"
+                aria-label="1 of 3"
+              >
                 <div class="tab1-lg">
                   <div class="row">
                     <div class="col tab-1a project-card">
@@ -1051,7 +1158,13 @@
                 </div>
               </div>
 
-              <div class="slides">
+              <div
+                class="slides"
+                id="project-slide-2"
+                role="group"
+                aria-roledescription="slide"
+                aria-label="2 of 3"
+              >
                 <div class="tab2-lg">
                   <div class="row">
                     <div class="col tab-2a project-card">
@@ -1107,7 +1220,13 @@
                 </div>
               </div>
 
-              <div class="slides">
+              <div
+                class="slides"
+                id="project-slide-3"
+                role="group"
+                aria-roledescription="slide"
+                aria-label="3 of 3"
+              >
                 <div class="tab3-lg">
                   <div class="row">
                     <div class="col tab-3a project-card">
@@ -1167,15 +1286,37 @@
             </div>
           </div>
 
-          <div class="text-center p-3">
-            <img
+          <div class="text-center p-3" role="group" aria-label="Choose project slide">
+            <button
+              type="button"
               class="tab-link p-3 current"
-              src="img/inactive-tab.svg"
-              onclick="currentSlide(1)"
-            />
-            <img class="tab-link p-3" src="img/inactive-tab.svg" onclick="currentSlide(2)" />
-            <img class="tab-link p-3" src="img/inactive-tab.svg" onclick="currentSlide(3)" />
+              aria-label="Show project slide 1"
+              aria-controls="project-slide-1"
+              aria-current="true"
+            >
+              <img src="img/inactive-tab.svg" alt="" />
+            </button>
+
+            <button
+              type="button"
+              class="tab-link p-3"
+              aria-label="Show project slide 2"
+              aria-controls="project-slide-2"
+            >
+              <img src="img/inactive-tab.svg" alt="" />
+            </button>
+
+            <button
+              type="button"
+              class="tab-link p-3"
+              aria-label="Show project slide 3"
+              aria-controls="project-slide-3"
+            >
+              <img src="img/inactive-tab.svg" alt="" />
+            </button>
           </div>
+
+          <p id="carousel-status" class="visually-hidden" aria-live="polite" aria-atomic="true"></p>
         </div>
       </section>
     </main>
@@ -1199,17 +1340,32 @@
             </div>
           </div>
 
-          <div class="col-8 footer-menu border-start border-white">
+          <div
+            class="col-8 footer-menu border-start border-white"
+            role="navigation"
+            aria-label="Footer navigation"
+          >
             <div class="row text-center border-bottom border-white">
-              <div class="col font-gradient border-end border-white p-3">
-                <p class="mb-0">ABOUT</p>
-              </div>
-              <div class="col font-gradient border-end border-white p-3">
-                <p class="mb-0">SERVICES</p>
-              </div>
-              <div class="col font-gradient border-end border-white p-3">
-                <p class="mb-0">CASES</p>
-              </div>
+              <a
+                class="col desktop-nav-link font-gradient border-end border-white p-3"
+                href="#about-us"
+              >
+                ABOUT
+              </a>
+
+              <a
+                class="col desktop-nav-link font-gradient border-end border-white p-3"
+                href="#expertise"
+              >
+                SERVICES
+              </a>
+
+              <a
+                class="col desktop-nav-link font-gradient border-end border-white p-3"
+                href="#what-we-do"
+              >
+                CASES
+              </a>
               <div class="col font-gradient border-end border-white p-3">
                 <p class="mb-0">TEAM</p>
               </div>
@@ -1261,6 +1417,7 @@
               data-menu-open
               aria-haspopup="dialog"
               aria-controls="mobile-menu"
+              aria-expanded="false"
             >
               MENU
             </button>

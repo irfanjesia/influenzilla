@@ -347,12 +347,27 @@ h2.font-title,
   right: 0;
 }
 
-.current {
+/* Accessible carousel controls */
+.carousel-control,
+.tab-link {
+  appearance: none;
+  border: 0;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.tab-link > img {
+  display: block;
+}
+
+.tab-link.current > img {
   content: url('img/current-tab.svg');
 }
 
-.tab-link {
-  cursor: pointer;
+.carousel-control:focus-visible,
+.tab-link:focus-visible {
+  outline: 2px solid #c6f1f7;
+  outline-offset: -4px;
 }
 
 /* Project cards */
@@ -387,20 +402,23 @@ h2.font-title,
   transition: opacity 180ms ease;
 }
 
-.expertise-tab-list > .col:hover .tab-opacity,
-#expertise-2 [role='button']:hover .tab-opacity {
+.expertise-tab-list > .col:hover .tab-opacity {
   opacity: 0.65 !important;
 }
 
-.tabs,
-.tabs2,
-.slides {
-  animation: content-enter 240ms ease-out both;
+.tabs[hidden],
+.tabs2[hidden],
+.slides[hidden] {
+  display: none;
+}
+
+.is-entering {
+  animation: content-enter 180ms ease-out;
 }
 
 @keyframes content-enter {
   from {
-    opacity: 0;
+    opacity: 0.65;
   }
 
   to {
@@ -423,6 +441,10 @@ h2.font-title,
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .tabs-link,
   .tabs-link2,
   .prev,
@@ -430,9 +452,7 @@ h2.font-title,
     transition: none;
   }
 
-  .tabs,
-  .tabs2,
-  .slides {
+  .is-entering {
     animation: none;
   }
 }
@@ -590,6 +610,24 @@ h2.font-title,
     padding: 0.5rem !important;
     font-size: 0.75rem;
   }
+}
+
+/* Desktop navigation interactions */
+.desktop-nav-link {
+  display: grid;
+  place-items: center;
+  color: inherit;
+  text-decoration: none;
+}
+
+.desktop-nav-link:hover {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.desktop-nav-link:focus-visible {
+  outline: 2px solid #c6f1f7;
+  outline-offset: -4px;
 }
 
 /* Mobile navigation menu */
@@ -788,6 +826,20 @@ body.mobile-menu-open {
 }
 
 /* Expertise tab layout */
+.expertise-tab {
+  appearance: none;
+  border: 0;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+}
+
+.expertise-tab:focus-visible {
+  outline: 2px solid #c6f1f7;
+  outline-offset: -4px;
+}
+
 .expertise-tab-list > .col {
   display: flex;
   align-items: center;
@@ -856,6 +908,10 @@ body.mobile-menu-open {
 
   #expertise-2 .expertise-section > .container {
     max-width: none;
+  }
+
+  #expertise-2 .expertise-tab {
+    text-align: center;
   }
 
   #expertise-2 .expertise-tab-list > .col {
