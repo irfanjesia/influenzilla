@@ -4,7 +4,7 @@ html {
 
 body {
   font-family: 'Inter' !important;
-  background-color: black !important;
+  background-color: #111111 !important;
   color: white !important;
 
   .border-top {
@@ -266,6 +266,16 @@ hr {
 
 .tab3-sm {
   display: none;
+}
+
+.expertise-tab-list > .col {
+  min-width: 0;
+}
+
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .expertise-tab-list .tabs-link {
+    font-size: clamp(1rem, 2.2vw, 1.75rem);
+  }
 }
 
 /* Mobile layout */
