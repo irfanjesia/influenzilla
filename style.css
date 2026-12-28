@@ -43,7 +43,9 @@ h2.font-title,
 .font-title > h2,
 #home .font-title .h1,
 #home-2 .font-title.h1 {
+  font-size: clamp(2rem, 3.889vw, 3.5rem);
   font-weight: 300;
+  line-height: 1.2;
 }
 
 .tab-opacity {
@@ -288,6 +290,13 @@ h2.font-title,
 
 /* Mobile layout */
 @media (max-width: 767.98px) {
+  h2.font-title,
+  .font-title > h2,
+  #home-2 .font-title.h1 {
+    font-size: clamp(1.75rem, 8.533vw, 2rem);
+    line-height: 1.25;
+  }
+
   #home-2 {
     display: block;
     background-image: url('img/home-background.png');
