@@ -2,9 +2,21 @@
   "root": true,
   "extends": [],
   "rules": {
+    "attr-quotes": "error",
     "close-order": "error",
-    "no-dup-attr": "error",
+    "doctype-html": "error",
     "element-case": "error",
-    "attr-quotes": "error"
+    "element-required-attributes": "error",
+    "heading-level": [
+      "error",
+      {
+        "allowMultipleH1": false
+      }
+    ],
+    "missing-doctype": "error",
+    "no-dup-attr": "error",
+    "no-dup-id": "error",
+    "no-multiple-main": "error",
+    "valid-id": "error"
   }
 }
