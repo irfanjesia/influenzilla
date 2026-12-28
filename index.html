@@ -88,17 +88,23 @@
                   </div>
                 </div>
 
-                <div class="col-8 menu border-start border-white">
+                <div
+                  class="col-8 menu border-start border-white"
+                  role="navigation"
+                  aria-label="Desktop navigation"
+                >
                   <div class="row text-center border-bottom border-white">
-                    <div class="col border-end border-white p-3">
-                      <p class="mb-0">ABOUT</p>
-                    </div>
-                    <div class="col border-end border-white p-3">
-                      <p class="mb-0">SERVICES</p>
-                    </div>
-                    <div class="col border-end border-white p-3">
-                      <p class="mb-0">CASES</p>
-                    </div>
+                    <a class="col desktop-nav-link border-end border-white p-3" href="#about-us">
+                      ABOUT
+                    </a>
+
+                    <a class="col desktop-nav-link border-end border-white p-3" href="#expertise">
+                      SERVICES
+                    </a>
+
+                    <a class="col desktop-nav-link border-end border-white p-3" href="#what-we-do">
+                      CASES
+                    </a>
                     <div class="col border-end border-white p-3">
                       <p class="mb-0">TEAM</p>
                     </div>
@@ -280,7 +286,7 @@
         </nav>
       </section>
 
-      <section id="about-us">
+      <section id="about-us" tabindex="-1">
         <div class="container-fluid about-intro">
           <div class="container">
             <div class="row">
@@ -487,7 +493,7 @@
         </div>
       </section>
 
-      <section id="expertise">
+      <section id="expertise" tabindex="-1">
         <div class="container-fluid expertise-section">
           <div class="container">
             <div class="row">
@@ -1334,17 +1340,32 @@
             </div>
           </div>
 
-          <div class="col-8 footer-menu border-start border-white">
+          <div
+            class="col-8 footer-menu border-start border-white"
+            role="navigation"
+            aria-label="Footer navigation"
+          >
             <div class="row text-center border-bottom border-white">
-              <div class="col font-gradient border-end border-white p-3">
-                <p class="mb-0">ABOUT</p>
-              </div>
-              <div class="col font-gradient border-end border-white p-3">
-                <p class="mb-0">SERVICES</p>
-              </div>
-              <div class="col font-gradient border-end border-white p-3">
-                <p class="mb-0">CASES</p>
-              </div>
+              <a
+                class="col desktop-nav-link font-gradient border-end border-white p-3"
+                href="#about-us"
+              >
+                ABOUT
+              </a>
+
+              <a
+                class="col desktop-nav-link font-gradient border-end border-white p-3"
+                href="#expertise"
+              >
+                SERVICES
+              </a>
+
+              <a
+                class="col desktop-nav-link font-gradient border-end border-white p-3"
+                href="#what-we-do"
+              >
+                CASES
+              </a>
               <div class="col font-gradient border-end border-white p-3">
                 <p class="mb-0">TEAM</p>
               </div>

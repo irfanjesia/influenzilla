@@ -607,6 +607,24 @@ h2.font-title,
   }
 }
 
+/* Desktop navigation interactions */
+.desktop-nav-link {
+  display: grid;
+  place-items: center;
+  color: inherit;
+  text-decoration: none;
+}
+
+.desktop-nav-link:hover {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.desktop-nav-link:focus-visible {
+  outline: 2px solid #c6f1f7;
+  outline-offset: -4px;
+}
+
 /* Mobile navigation menu */
 .mobile-menu-trigger {
   appearance: none;
