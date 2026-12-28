@@ -48,6 +48,22 @@ h2.font-title,
   line-height: 1.2;
 }
 
+/* Decorative heading accents */
+.heading-wave-above {
+  position: relative;
+  display: inline-block;
+}
+
+.heading-wave-above::before {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-end: 100%;
+  width: clamp(5.5rem, 10vw, 9rem);
+  aspect-ratio: 144 / 7;
+  background: url('img/heading-wave.svg') center / contain no-repeat;
+  content: '';
+}
+
 .tab-opacity {
   opacity: 0.3 !important;
   background: linear-gradient(
@@ -295,6 +311,10 @@ h2.font-title,
   #home-2 .font-title.h1 {
     font-size: clamp(1.75rem, 8.533vw, 2rem);
     line-height: 1.25;
+  }
+
+  .heading-wave-above::before {
+    width: 86px;
   }
 
   #home-2 {
