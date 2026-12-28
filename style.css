@@ -48,6 +48,18 @@ h2.font-title,
   line-height: 1.2;
 }
 
+/* Secondary headings */
+#home .h2.font-title,
+#home-2 .h2.font-title,
+#expertise .tabs-link,
+#expertise-2 .tabs-link2 {
+  font-weight: 300;
+}
+
+#what-we-do h3.font-title {
+  font-weight: 400;
+}
+
 /* Decorative heading accents */
 .heading-wave-above,
 .heading-wave-below {
