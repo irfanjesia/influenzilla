@@ -185,11 +185,6 @@ h2.font-title,
   letter-spacing: -9.6px;
 }
 
-/* Extra margin for 2023 font */
-.mt-30 {
-  margin-top: 30vh !important;
-}
-
 .menu-transparent {
   background: rgba(0, 0, 0, 0.55);
 }
@@ -577,6 +572,30 @@ body.mobile-menu-open {
   outline-offset: -4px;
 }
 
+/* Experience banner layout */
+.experience-banner {
+  display: flex;
+}
+
+.experience-banner > .container {
+  display: flex;
+  flex-direction: column;
+}
+
+#get-started .experience-banner {
+  min-height: clamp(480px, 43.333vw, 624px);
+  padding-block: 2.5rem 4rem;
+}
+
+#get-started .experience-content {
+  margin-top: auto;
+  align-items: end;
+}
+
+#get-started .experience-content h2 {
+  margin-bottom: 0;
+}
+
 /* Footer spacing */
 #footer-lg {
   padding-block: clamp(4rem, 10vw, 9rem) 5rem;
@@ -687,6 +706,20 @@ body.mobile-menu-open {
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
+  }
+
+  #get-started-2 .experience-banner {
+    min-height: 452px;
+    padding: 24px var(--mobile-gutter) 40px;
+  }
+
+  #get-started-2 .experience-banner > .container {
+    max-width: none;
+    padding-inline: 12px;
+  }
+
+  #get-started-2 .experience-banner .row:nth-child(2) {
+    margin-top: auto;
   }
 
   #get-started {
