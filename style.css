@@ -305,6 +305,15 @@ h2.font-title,
   cursor: pointer;
 }
 
+/* Footer spacing */
+#footer-lg {
+  padding-block: clamp(4rem, 10vw, 9rem) 5rem;
+}
+
+#footer-sm {
+  padding-block: 2rem 1.5rem;
+}
+
 /* Media query */
 #home-2 {
   display: none;
