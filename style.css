@@ -402,20 +402,23 @@ h2.font-title,
   transition: opacity 180ms ease;
 }
 
-.expertise-tab-list > .col:hover .tab-opacity,
-#expertise-2 [role='button']:hover .tab-opacity {
+.expertise-tab-list > .col:hover .tab-opacity {
   opacity: 0.65 !important;
 }
 
-.tabs,
-.tabs2,
-.slides {
-  animation: content-enter 240ms ease-out both;
+.tabs[hidden],
+.tabs2[hidden],
+.slides[hidden] {
+  display: none;
+}
+
+.is-entering {
+  animation: content-enter 180ms ease-out;
 }
 
 @keyframes content-enter {
   from {
-    opacity: 0;
+    opacity: 0.65;
   }
 
   to {
@@ -438,6 +441,10 @@ h2.font-title,
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .tabs-link,
   .tabs-link2,
   .prev,
@@ -445,9 +452,7 @@ h2.font-title,
     transition: none;
   }
 
-  .tabs,
-  .tabs2,
-  .slides {
+  .is-entering {
     animation: none;
   }
 }

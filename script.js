@@ -6,9 +6,18 @@ function normalizeIndex(index, total) {
 function setVisiblePanel(panels, activeIndex) {
   panels.forEach((panel, index) => {
     const isActive = index + 1 === activeIndex;
+    const wasHidden = panel.hidden;
 
-    panel.style.display = isActive ? 'block' : 'none';
-    panel.hidden = !isActive;
+    if (isActive) {
+      panel.hidden = false;
+
+      if (wasHidden) {
+        panel.classList.add('is-entering');
+      }
+    } else {
+      panel.classList.remove('is-entering');
+      panel.hidden = true;
+    }
   });
 }
 
