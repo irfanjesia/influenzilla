@@ -317,6 +317,41 @@ h2.font-title,
   cursor: pointer;
 }
 
+/* Hero layout */
+.hero-main {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-year {
+  margin-top: auto;
+}
+
+.hero-copy {
+  margin-top: 3rem;
+}
+
+.hero-copy .h1 {
+  margin-bottom: 0;
+}
+
+#home .hero-main {
+  min-height: clamp(36rem, 50vw, 45rem);
+  padding-bottom: clamp(2rem, 5.556vw, 5rem);
+}
+
+#home-2 .hero-main {
+  min-height: clamp(590px, 168vw, 630px);
+  padding-bottom: 3rem;
+}
+
+@media (min-width: 1200px) {
+  #home .hero-year,
+  #home .hero-copy {
+    max-width: min(86.667vw, 1248px);
+  }
+}
+
 /* Header layout */
 #home-2 .header {
   padding: 30px 20px;
