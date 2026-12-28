@@ -653,6 +653,31 @@ body.mobile-menu-open {
   margin-bottom: 0;
 }
 
+/* Experience description layout */
+.get-started-section.experience-description {
+  padding-block: clamp(3rem, 6.667vw, 6rem) 4rem;
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+
+.row.experience-description-row {
+  display: grid;
+  grid-template-columns: 27% 38.5% minmax(0, 1fr);
+}
+
+.row.experience-description-row > * {
+  min-width: 0;
+  padding-inline: 0;
+}
+
+.experience-description-row > :nth-child(2) {
+  padding-inline-end: clamp(1.5rem, 3.333vw, 3rem);
+}
+
+.experience-description-copy p:last-child {
+  margin-bottom: 0;
+}
+
 /* Footer spacing */
 #footer-lg {
   padding-block: clamp(4rem, 10vw, 9rem) 5rem;
@@ -901,6 +926,22 @@ body.mobile-menu-open {
 
   .get-started-section-2 {
     display: block;
+  }
+
+  .get-started-section-2.experience-description {
+    padding: 4rem var(--mobile-gutter);
+  }
+
+  .get-started-section-2.experience-description > .container {
+    max-width: none;
+  }
+
+  .get-started-section-2 .experience-description-mark {
+    margin-bottom: 1.5rem;
+  }
+
+  .get-started-section-2.experience-description p:last-child {
+    margin-bottom: 0;
   }
 
   .get-started-section {
