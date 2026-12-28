@@ -49,19 +49,75 @@ h2.font-title,
 }
 
 /* Decorative heading accents */
-.heading-wave-above {
+.heading-wave-above,
+.heading-wave-below {
   position: relative;
   display: inline-block;
 }
 
-.heading-wave-above::before {
+.heading-wave-above::before,
+.heading-wave-below::after {
   position: absolute;
   inset-inline-start: 0;
-  inset-block-end: 100%;
-  width: clamp(5.5rem, 10vw, 9rem);
-  aspect-ratio: 144 / 7;
-  background: url('img/heading-wave.svg') center / contain no-repeat;
+  width: var(--wave-width, clamp(5.5rem, 10vw, 9rem));
+  aspect-ratio: var(--wave-ratio, 144 / 7);
+  background: var(--wave-image, url('img/heading-wave.svg')) center / contain no-repeat;
   content: '';
+  pointer-events: none;
+}
+
+.heading-wave-above::before {
+  inset-block-end: 100%;
+}
+
+.heading-wave-below::after {
+  inset-block-start: 100%;
+}
+
+#home-2 .heading-wave-above {
+  --wave-width: 86px;
+}
+
+#about-us .heading-wave-below {
+  --wave-image: url('img/heading-wave-about-desktop.svg');
+  --wave-width: min(240px, 16.667vw);
+  --wave-ratio: 240 / 7;
+}
+
+#about-us-2 .heading-wave-below {
+  --wave-image: url('img/heading-wave-about-mobile.svg');
+  --wave-width: 114px;
+  --wave-ratio: 114 / 5;
+}
+
+#expertise .heading-wave-above {
+  --wave-image: url('img/heading-wave-expertise-desktop.svg');
+  --wave-width: min(199px, 13.819vw);
+  --wave-ratio: 199 / 7;
+}
+
+#expertise-2 .heading-wave-below {
+  --wave-image: url('img/heading-wave-expertise-mobile.svg');
+  --wave-width: 187px;
+  --wave-ratio: 187 / 5;
+}
+
+#get-started .heading-wave-above {
+  --wave-image: url('img/heading-wave-started-desktop.svg');
+  --wave-width: min(116px, 8.056vw);
+  --wave-ratio: 116 / 7;
+}
+
+#get-started-2 .heading-wave-below {
+  --wave-image: url('img/heading-wave-started-mobile.svg');
+  --wave-width: 197px;
+  --wave-ratio: 197 / 5;
+}
+
+#what-we-do .heading-wave-above {
+  --wave-image: url('img/heading-wave-projects.svg');
+  --wave-width: 103px;
+  --wave-ratio: 103 / 7;
 }
 
 .tab-opacity {
@@ -311,10 +367,6 @@ h2.font-title,
   #home-2 .font-title.h1 {
     font-size: clamp(1.75rem, 8.533vw, 2rem);
     line-height: 1.25;
-  }
-
-  .heading-wave-above::before {
-    width: 86px;
   }
 
   #home-2 {
