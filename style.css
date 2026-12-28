@@ -233,7 +233,7 @@ h2.font-title,
 }
 
 /* Service cards */
-.service-card {
+.row > .service-card {
   min-height: clamp(220px, 20vw, 288px);
   padding: clamp(3rem, 7.5vw, 6.75rem) clamp(1.5rem, 3.333vw, 3rem) 1.5rem;
   min-width: 0;
@@ -760,7 +760,7 @@ body.mobile-menu-open {
     margin-inline: 0;
   }
 
-  .service-card {
+  .row > .service-card {
     min-height: 180px;
     padding: 2rem var(--mobile-gutter) 1.25rem;
   }
