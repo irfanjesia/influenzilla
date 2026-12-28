@@ -123,3 +123,11 @@ function showTabs2(index) {
   link2[tabIndex2 - 1].classList.add('font-gradient');
   link2[tabIndex2 - 1].classList.remove('tab-opacity');
 }
+
+// Expose handlers used by inline HTML event attributes.
+Object.assign(window, {
+  plusSlides,
+  currentSlide,
+  currentTab,
+  currentTab2,
+});
