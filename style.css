@@ -317,6 +317,60 @@ h2.font-title,
   cursor: pointer;
 }
 
+/* Header layout */
+#home-2 .header {
+  padding: 30px 20px;
+}
+
+#home-2 .header > .container > .row {
+  min-height: 60px;
+}
+
+#home-2 .header .col-7 {
+  width: 66%;
+}
+
+#home-2 .header .col-5 {
+  width: 34%;
+}
+
+/* Large desktop header */
+@media (min-width: 1200px) {
+  #home .header > .container {
+    max-width: min(86.667vw, 1248px);
+  }
+
+  #home .header > .container > .row > .col-4 {
+    width: 34.4%;
+  }
+
+  #home .header .menu {
+    width: 65.6%;
+  }
+
+  #home .header .menu > .row {
+    display: grid;
+  }
+
+  #home .header .menu > .row:first-child {
+    grid-template-columns: 155fr 246fr 198fr 153fr 66fr;
+    min-height: 66px;
+  }
+
+  #home .header .menu > .row:last-child {
+    grid-template-columns: 289fr 206fr 132fr 191fr;
+    min-height: 64px;
+  }
+
+  #home .header .menu > .row > .col {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    padding: 0.5rem !important;
+    font-size: 0.75rem;
+  }
+}
+
 /* Footer spacing */
 #footer-lg {
   padding-block: clamp(4rem, 10vw, 9rem) 5rem;
