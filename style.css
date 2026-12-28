@@ -104,7 +104,7 @@ h2.font-title,
 
 #expertise .heading-wave-above {
   --wave-image: url('img/heading-wave-expertise-desktop.svg');
-  --wave-width: min(199px, 13.819vw);
+  --wave-width: 100%;
   --wave-ratio: 199 / 7;
 }
 
@@ -606,7 +606,8 @@ h2.font-title,
   }
 
   .do-title-2 {
-    display: inline-block;
+    display: block;
+    padding-inline: 20px;
   }
 
   .do-title {
