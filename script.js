@@ -1,3 +1,13 @@
+// Analytics
+function trackInteraction(eventName, parameters = {}) {
+  window.dataLayer = window.dataLayer || [];
+
+  window.dataLayer.push({
+    event: eventName,
+    ...parameters,
+  });
+}
+
 // Shared utilities
 function normalizeIndex(index, total) {
   return ((((index - 1) % total) + total) % total) + 1;
@@ -29,8 +39,10 @@ const carouselStatus = document.getElementById('carousel-status');
 
 let slideIndex = 1;
 
-function currentSlide(index) {
+function currentSlide(index, method = null) {
   if (!slides.length) return;
+
+  const previousIndex = slideIndex;
 
   slideIndex = normalizeIndex(index, slides.length);
 
@@ -46,10 +58,18 @@ function currentSlide(index) {
   if (carouselStatus) {
     carouselStatus.textContent = `Project slide ${slideIndex} of ${slides.length}`;
   }
+
+  if (method && previousIndex !== slideIndex) {
+    trackInteraction('project_slide_change', {
+      slide_index: slideIndex,
+      previous_slide_index: previousIndex,
+      carousel_control: method,
+    });
+  }
 }
 
 function plusSlides(offset) {
-  currentSlide(slideIndex + offset);
+  currentSlide(slideIndex + offset, offset > 0 ? 'next' : 'previous');
 }
 
 carouselControls.forEach((control) => {
@@ -60,7 +80,7 @@ carouselControls.forEach((control) => {
 
 slideIndicators.forEach((indicator, index) => {
   indicator.addEventListener('click', () => {
-    currentSlide(index + 1);
+    currentSlide(index + 1, 'pagination');
   });
 });
 
@@ -102,10 +122,24 @@ function currentTab(index) {
   });
 }
 
+function selectExpertiseTab(control, index, method) {
+  const wasActive = control.getAttribute('aria-selected') === 'true';
+
+  currentTab(index);
+
+  if (wasActive) return;
+
+  trackInteraction('expertise_tab_select', {
+    tab_name: control.textContent.trim().toLowerCase(),
+    tab_location: control.closest('#expertise-2') ? 'mobile' : 'desktop',
+    selection_method: method,
+  });
+}
+
 expertiseGroups.forEach(({ controls }) => {
   controls.forEach((control, index) => {
     control.addEventListener('click', () => {
-      currentTab(index + 1);
+      selectExpertiseTab(control, index + 1, 'click');
     });
 
     control.addEventListener('keydown', (event) => {
@@ -129,7 +163,7 @@ expertiseGroups.forEach(({ controls }) => {
       }
 
       event.preventDefault();
-      currentTab(nextIndex);
+      selectExpertiseTab(controls[nextIndex - 1], nextIndex, 'keyboard');
       controls[nextIndex - 1].focus();
     });
   });
@@ -174,6 +208,10 @@ if (mobileMenu && mobileMenuClose) {
       mobileMenu.showModal();
       updateMobileMenuState(true);
       mobileMenuClose.focus();
+
+      trackInteraction('mobile_menu_open', {
+        menu_location: trigger.closest('footer') ? 'footer' : 'header',
+      });
     });
   });
 
@@ -188,6 +226,15 @@ if (mobileMenu && mobileMenuClose) {
 
   mobileMenu.addEventListener('close', () => {
     updateMobileMenuState(false);
+
+    trackInteraction('mobile_menu_close', {
+      menu_location: menuTrigger?.closest('footer') ? 'footer' : 'header',
+      close_reason: menuDestination
+        ? 'navigation'
+        : mobileMenuBreakpoint.matches
+          ? 'dismiss'
+          : 'breakpoint',
+    });
 
     if (menuDestination?.getClientRects().length) {
       menuDestination.focus({ preventScroll: true });
@@ -207,3 +254,24 @@ if (mobileMenu && mobileMenuClose) {
     }
   });
 }
+
+// Navigation tracking
+document.querySelectorAll('a[href^="#"]').forEach((link) => {
+  link.addEventListener('click', () => {
+    let location = 'header';
+
+    if (link.closest('#mobile-menu')) {
+      location = 'mobile_menu';
+    } else if (link.closest('footer')) {
+      location = 'footer';
+    } else if (link.classList.contains('hero-link')) {
+      location = 'section_navigation';
+    }
+
+    trackInteraction('navigation_click', {
+      link_text: link.textContent.trim().replace(/\s+/g, ' '),
+      link_target: link.getAttribute('href'),
+      navigation_location: location,
+    });
+  });
+});
