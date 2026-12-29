@@ -172,15 +172,6 @@ h2.font-title,
   font-size: 12px;
 }
 
-.spacing {
-  font-family: Unbounded;
-  font-size: 48px;
-  font-style: normal;
-  font-weight: 300;
-  line-height: normal;
-  letter-spacing: -9.6px;
-}
-
 .menu-transparent {
   background: rgba(0, 0, 0, 0.55);
 }
@@ -317,13 +308,6 @@ h2.font-title,
   background-color: #202020;
 }
 
-/* Tabs */
-#tab-1,
-#tab-2,
-#tab-3 {
-  cursor: pointer;
-}
-
 /* Carousel */
 .prev,
 .next {
@@ -331,14 +315,6 @@ h2.font-title,
   color: white !important;
   cursor: pointer;
   text-decoration: none;
-}
-
-.w-54 {
-  width: 54%;
-}
-
-.w-45 {
-  width: 45%;
 }
 
 .carousel-button {
